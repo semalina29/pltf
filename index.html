@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Школа Александры Самородовой — 17 поток</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+  --red: #E8192C;
+  --red-dark: #C41420;
+  --gray-100: #F5F5F5;
+  --gray-200: #E8E8E8;
+  --gray-300: #D0D0D0;
+  --gray-500: #888;
+  --gray-700: #444;
+  --gray-900: #1A1A1A;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--white);
+  color: var(--black);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════ ANIMATIONS ═══════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232,25,44,0.4); }
+  50% { box-shadow: 0 0 0 20px rgba(232,25,44,0); }
+}
+@keyframes lineGrow {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.animate {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+}
+.animate-d1 { animation-delay: 0.1s; }
+.animate-d2 { animation-delay: 0.2s; }
+.animate-d3 { animation-delay: 0.3s; }
+.animate-d4 { animation-delay: 0.4s; }
+.animate-d5 { animation-delay: 0.5s; }
+.animate-d6 { animation-delay: 0.6s; }
+
+/* ═══════ HERO ═══════ */
+.hero {
+  min-height: 100vh;
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(232,25,44,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(232,25,44,0.05) 0%, transparent 40%);
+  pointer-events: none;
+}
+.hero-label {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 1;
+}
+.hero h1 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(32px, 5.5vw, 72px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+  max-width: 900px;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+.hero h1 span {
+  color: var(--red);
+  display: inline;
+}
+.hero-sub {
+  font-size: clamp(16px, 2vw, 22px);
+  color: var(--gray-300);
+  max-width: 640px;
+  line-height: 1.6;
+  margin-bottom: 48px;
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+}
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.hero-stat {
+  text-align: center;
+}
+.hero-stat-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800;
+  color: var(--red);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* ═══════ SECTION STYLES ═══════ */
+section {
+  padding: 100px 24px;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.section-label {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(24px, 3.5vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  max-width: 800px;
+}
+.section-desc {
+  font-size: 18px;
+  color: var(--gray-700);
+  line-height: 1.7;
+  max-width: 700px;
+  margin-bottom: 48px;
+}
+
+/* ═══════ MARKET DATA SECTION ═══════ */
+.market-section {
+  background: var(--gray-100);
+}
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.market-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 36px 32px;
+  border: 1px solid var(--gray-200);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.market-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+}
+.market-card-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+.market-card-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.market-card-desc {
+  font-size: 14px;
+  color: var(--gray-700);
+  line-height: 1.6;
+}
+
+/* ═══════ COMPARISON TABLE ═══════ */
+.comparison-section {
+  background: var(--black);
+  color: var(--white);
+}
+.comparison-section .section-desc {
+  color: var(--gray-300);
+}
+/* Comparison table - responsive */
+.comparison-table-wrap {
+  margin-top: 48px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.comparison-table thead th {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 24px 28px;
+  text-align: left;
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+}
+.comparison-table thead th:first-child {
+  width: 36%;
+}
+.comparison-table thead th:nth-child(2) {
+  color: var(--gray-500);
+  background: rgba(255,255,255,0.02);
+}
+.comparison-table thead th:nth-child(3) {
+  color: var(--red);
+  background: rgba(232,25,44,0.06);
+}
+.comparison-table tbody td {
+  padding: 18px 28px;
+  font-size: 15px;
+  line-height: 1.5;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  vertical-align: top;
+}
+.comparison-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--gray-300);
+  font-size: 14px;
+}
+.comparison-table tbody td:nth-child(2) {
+  color: var(--gray-500);
+  background: rgba(255,255,255,0.02);
+}
+.comparison-table tbody td:nth-child(3) {
+  color: var(--white);
+  background: rgba(232,25,44,0.06);
+}
+.comparison-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.td-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  flex-shrink: 0;
+}
+.td-icon.cross {
+  background: rgba(255,255,255,0.1);
+}
+.td-icon.cross::before,
+.td-icon.cross::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 2px;
+  background: var(--gray-500);
+  top: 50%;
+  left: 50%;
+}
+.td-icon.cross::before { transform: translate(-50%,-50%) rotate(45deg); }
+.td-icon.cross::after { transform: translate(-50%,-50%) rotate(-45deg); }
+.td-icon.check {
+  background: var(--red);
+}
+.td-icon.check::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 10px;
+  border-right: 2px solid var(--white);
+  border-bottom: 2px solid var(--white);
+  top: 3px;
+  left: 7px;
+  transform: rotate(45deg);
+}
+
+/* Insight blocks */
+.insight-block {
+  background: rgba(232,25,44,0.08);
+  border: 1px solid rgba(232,25,44,0.2);
+  border-radius: 16px;
+  padding: 40px 36px;
+}
+.insight-block h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 700;
+  color: var(--red);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+.insight-block p {
+  font-size: 15px;
+  color: var(--gray-300);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+.insight-block p:last-child { margin-bottom: 0; }
+.insight-block strong { color: var(--white); }
+
+/* Light bg variant */
+.insight-block-light {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 16px;
+  padding: 40px 36px;
+}
+.insight-block-light h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 700;
+  color: var(--red);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+.insight-block-light p {
+  font-size: 15px;
+  color: var(--gray-700);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+.insight-block-light p:last-child { margin-bottom: 0; }
+.insight-block-light strong { color: var(--black); }
+
+@media (max-width: 860px) {
+  .comparison-table {
+    display: block;
+  }
+  .comparison-table thead {
+    display: none;
+  }
+  .comparison-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .comparison-table tbody tr {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+  .comparison-table tbody tr td {
+    display: block;
+    padding: 14px 20px;
+    border-bottom: none;
+    background: none !important;
+  }
+  .comparison-table tbody tr td:first-child {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-300);
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .comparison-table tbody tr td:nth-child(2) {
+    font-size: 13px;
+    padding-top: 12px;
+    padding-bottom: 4px;
+    color: var(--gray-500);
+  }
+  .comparison-table tbody tr td:nth-child(2)::before {
+    content: 'ЗАКУПЩИК';
+    display: block;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+  }
+  .comparison-table tbody tr td:nth-child(3) {
+    font-size: 14px;
+    padding-top: 8px;
+    color: var(--white);
+  }
+  .comparison-table tbody tr td:nth-child(3)::before {
+    content: 'МАРКЕТОЛОГ';
+    display: block;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+  .insight-block, .insight-block-light { padding: 28px 20px; }
+}
+
+/* ═══════ BUSINESS DATA ═══════ */
+.biz-section {
+  background: var(--white);
+}
+.biz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+.biz-card {
+  border: 2px solid var(--gray-200);
+  border-radius: 14px;
+  padding: 28px 24px;
+  transition: border-color 0.3s ease;
+}
+.biz-card:hover {
+  border-color: var(--red);
+}
+.biz-city {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.biz-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+.biz-label {
+  font-size: 13px;
+  color: var(--gray-500);
+  line-height: 1.4;
+}
+.biz-detail {
+  font-size: 13px;
+  color: var(--gray-700);
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--gray-200);
+  line-height: 1.5;
+}
+
+/* ═══════ CASE STUDY ═══════ */
+.case-section {
+  background: var(--gray-100);
+}
+.case-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 48px;
+}
+@media (max-width: 768px) {
+  .case-grid { grid-template-columns: 1fr; }
+}
+.case-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 40px 36px;
+  border: 1px solid var(--gray-200);
+}
+.case-card.dark {
+  background: var(--black);
+  color: var(--white);
+  border-color: transparent;
+}
+.case-card-label {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.case-card .case-card-label { color: var(--gray-500); }
+.case-card.dark .case-card-label { color: var(--red); }
+.case-card-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+.case-card-text {
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.case-card .case-card-text { color: var(--gray-700); }
+.case-card.dark .case-card-text { color: var(--gray-300); }
+.case-price {
+  display: inline-block;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  padding: 12px 24px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+.case-card .case-price {
+  background: var(--gray-100);
+  color: var(--gray-500);
+}
+.case-card.dark .case-price {
+  background: rgba(232,25,44,0.15);
+  color: var(--red);
+}
+.case-steps {
+  margin-top: 16px;
+}
+.case-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.case-step-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--red);
+  color: var(--white);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ═══════ QUOTES ═══════ */
+.quotes-section {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+}
+.quote-block {
+  max-width: 800px;
+  margin: 48px auto 0;
+}
+.quote-text {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(18px, 2.5vw, 28px);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 24px;
+}
+.quote-text span {
+  color: var(--red);
+}
+.quote-author {
+  font-size: 14px;
+  color: var(--gray-500);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ═══════ ADVANTAGES ═══════ */
+.adv-section {
+  background: var(--white);
+}
+.adv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.adv-card {
+  padding: 36px 32px;
+  border-radius: 16px;
+  background: var(--gray-100);
+  border-left: 4px solid var(--red);
+  transition: background 0.3s ease;
+}
+.adv-card:hover {
+  background: var(--gray-200);
+}
+.adv-card-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.adv-card-text {
+  font-size: 15px;
+  color: var(--gray-700);
+  line-height: 1.7;
+}
+
+/* ═══════ INCOME SECTION ═══════ */
+.income-section {
+  background: var(--red);
+  color: var(--white);
+  text-align: center;
+}
+.income-section .section-label {
+  color: rgba(255,255,255,0.6);
+}
+.income-section .section-title {
+  color: var(--white);
+  margin-left: auto;
+  margin-right: auto;
+}
+.income-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+}
+@media (max-width: 768px) {
+  .income-grid { grid-template-columns: 1fr; }
+}
+.income-card {
+  background: rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 36px 28px;
+  backdrop-filter: blur(10px);
+}
+.income-card-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.income-card-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.income-card-text {
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+/* ═══════ FEARS SECTION ═══════ */
+.fears-section {
+  background: var(--gray-100);
+}
+.fears-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+}
+@media (max-width: 768px) {
+  .fears-grid { grid-template-columns: 1fr; }
+}
+.fear-card {
+  padding: 32px 28px;
+  border-radius: 16px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+}
+.fear-emoji {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.fear-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.fear-text {
+  font-size: 14px;
+  color: var(--gray-700);
+  line-height: 1.7;
+}
+
+/* ═══════ CTA ═══════ */
+.cta-section {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 120px 24px;
+}
+.cta-section .section-title {
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--white);
+}
+.cta-badge {
+  display: inline-block;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--red);
+  color: var(--white);
+  padding: 10px 24px;
+  border-radius: 100px;
+  margin-bottom: 32px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: pulse 2s ease infinite;
+}
+.cta-text {
+  font-size: 18px;
+  color: var(--gray-300);
+  max-width: 600px;
+  margin: 24px auto 0;
+  line-height: 1.7;
+}
+
+/* ═══════ DIVIDER ═══════ */
+.divider {
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--red), transparent);
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width: 640px) {
+  section { padding: 64px 16px; }
+  .hero-stats { gap: 24px; }
+  .market-grid, .biz-grid { grid-template-columns: 1fr; }
+  .adv-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-label animate animate-d1">17 поток · Школа Александры Самородовой</div>
+  <h1 class="animate animate-d2">Лучшее время <span>войти в рынок</span> — прямо сейчас</h1>
+  <p class="hero-sub animate animate-d3">Рынок рекламы изменился навсегда. Старые специалисты не адаптировались. У вас — нулевая конкуренция и миллионы клиентов, которые ждут именно вас.</p>
+  <div class="hero-stats animate animate-d4">
+    <div class="hero-stat">
+      <div class="hero-stat-num">981,6 млрд ₽</div>
+      <div class="hero-stat-label">рынок рекламы 2025</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">6,8 млн</div>
+      <div class="hero-stat-label">бизнесов в России</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">0%</div>
+      <div class="hero-stat-label">конкуренция для вас</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ РЫНОК РАСТЁТ ═══════ -->
+<section class="market-section">
+  <div class="container">
+    <div class="section-label">Рынок рекламы</div>
+    <div class="section-title">Денег в рекламе больше, чем когда-либо. И они продолжают расти.</div>
+    <div class="section-desc">Рекламный рынок России показывает рекордные цифры год за годом. В 2026 году эксперты прогнозируют рост до 1–1,4 трлн рублей. Это значит одно: клиенты тратят на рекламу всё больше, и им нужны специалисты нового формата.</div>
+    
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-card-num">+24%</div>
+        <div class="market-card-title">Рост рынка в 2024 году</div>
+        <div class="market-card-desc">Объём рекламного рынка достиг 903,6 млрд рублей по данным АКАР — исторический рекорд для российской рекламной индустрии.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-num">~1 трлн ₽</div>
+        <div class="market-card-title">Объём рынка в 2025 году</div>
+        <div class="market-card-desc">Рекламный рынок вплотную подошёл к отметке в триллион рублей. Суммарный рынок маркетинговых коммуникаций превысил 2,4 трлн рублей.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-num">до 1,4 трлн</div>
+        <div class="market-card-title">Прогноз на 2026 год</div>
+        <div class="market-card-desc">Эксперты прогнозируют рост рекламного рынка на 6–15%, а с учётом e-com и retail-медиа — ещё больше. Деньги на рынке есть.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-num">55 млрд ₽</div>
+        <div class="market-card-title">Инфлюенс-маркетинг</div>
+        <div class="market-card-desc">Рынок работы с блогерами растёт на 12–13% ежегодно. Это именно тот сегмент, в котором вы будете работать и зарабатывать.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-num">>50%</div>
+        <div class="market-card-title">Доля digital-рекламы</div>
+        <div class="market-card-desc">Цифровая реклама занимает больше половины всех бюджетов. Многоканальность — тренд, который определяет рынок сегодня.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-num">+26%</div>
+        <div class="market-card-title">Потенциал интернет-рекламы</div>
+        <div class="market-card-desc">При снижении ключевой ставки рынок интернет-рекламы может вырасти ещё на 26% в ближайший год. Взрывной потенциал.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ СРАВНИТЕЛЬНАЯ ТАБЛИЦА ═══════ -->
+<section class="comparison-section">
+  <div class="container">
+    <div class="section-label">Старое vs Новое</div>
+    <div class="section-title" style="color: var(--white);">Почему у вас нет конкуренции</div>
+    <div class="section-desc">Рынок изменился, а 99% специалистов остались в старом формате. Они умеют только закупать рекламу — и всё. Вы будете уметь в разы больше. Посмотрите разницу.</div>
+    
+    <div class="comparison-table-wrap">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Навык / Инструмент</th>
+            <th>Закупщик старого формата</th>
+            <th>Маркетолог в сфере рекламы</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Закупка рекламы у блогеров</td>
+            <td><span class="td-icon check" style="background: var(--gray-500);"></span> Базовая закупка в 3–4 соцсетях в лучшем случае</td>
+            <td><span class="td-icon check"></span> Закупка в 7 соцсетях с аналитикой</td>
+          </tr>
+          <tr>
+            <td>Маркетинговая стратегия</td>
+            <td><span class="td-icon cross"></span> Не делает</td>
+            <td><span class="td-icon check"></span> Разработка комплексных стратегий под бюджет и цели</td>
+          </tr>
+          <tr>
+            <td>Позиционирование клиента</td>
+            <td><span class="td-icon cross"></span> Не делает</td>
+            <td><span class="td-icon check"></span> Отстройка от конкурентов, выстраивание уникальности</td>
+          </tr>
+          <tr>
+            <td>Работа с ЦА</td>
+            <td><span class="td-icon cross"></span> Поверхностный подбор блогеров</td>
+            <td><span class="td-icon check"></span> Глубокая сегментация, анализ на молекулы, персонализация</td>
+          </tr>
+          <tr>
+            <td>Контент-стратегия</td>
+            <td><span class="td-icon cross"></span> Не разбирается в контенте</td>
+            <td><span class="td-icon check"></span> Продающий контент, сценарии Reels, воронки в блоге</td>
+          </tr>
+          <tr>
+            <td>UGC-креаторы и контент-завод</td>
+            <td><span class="td-icon cross"></span> Не работает</td>
+            <td><span class="td-icon check"></span> Выстраивание штата креаторов для клиента</td>
+          </tr>
+          <tr>
+            <td>Многоканальность</td>
+            <td><span class="td-icon cross"></span> Обычно 2–3 площадки, и то не все с результатом</td>
+            <td><span class="td-icon check"></span> Instagram, Telegram, TikTok, YouTube, VK, Дзен, Макс + наружка, ТВ</td>
+          </tr>
+          <tr>
+            <td>Воронки продаж</td>
+            <td><span class="td-icon cross"></span> Не выстраивает</td>
+            <td><span class="td-icon check"></span> Воронки в контенте и рекламах, путь клиента от касания до покупки</td>
+          </tr>
+          <tr>
+            <td>Пиар-стратегии</td>
+            <td><span class="td-icon cross"></span> Не делает</td>
+            <td><span class="td-icon check"></span> Пиар-стратегии, инфоповоды, региональные СМИ, ТВ, наружная реклама</td>
+          </tr>
+          <tr>
+            <td>Маркетинговые показатели (KPI)</td>
+            <td><span class="td-icon cross"></span> Не считает</td>
+            <td><span class="td-icon check"></span> CTR, CPC, CRM, ROI, ROAS, юнит-экономика</td>
+          </tr>
+          <tr>
+            <td>Работа с коммерцией</td>
+            <td><span class="td-icon cross"></span> Не понимает специфику</td>
+            <td><span class="td-icon check"></span> Полный цикл работы с офлайн и онлайн-бизнесом</td>
+          </tr>
+          <tr>
+            <td>Региональный бизнес</td>
+            <td><span class="td-icon cross"></span> Не умеет работать с регионами</td>
+            <td><span class="td-icon check"></span> Продвижение от нуля до полного города</td>
+          </tr>
+          <tr>
+            <td>Взращивание блогеров</td>
+            <td><span class="td-icon cross"></span> Не его задача</td>
+            <td><span class="td-icon check"></span> Из маленького блогера — в инфлюенсера с аудиторией и доходом</td>
+          </tr>
+          <tr>
+            <td>Маркировка рекламы</td>
+            <td>Частично</td>
+            <td><span class="td-icon check"></span> Полное соответствие законодательству</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ БИЗНЕСЫ ═══════ -->
+<section class="biz-section">
+  <div class="container">
+    <div class="section-label">Клиенты повсюду</div>
+    <div class="section-title">6,8 миллионов бизнесов по всей России. Каждому нужен маркетолог.</div>
+    <div class="section-desc">На начало 2026 года в России зарегистрировано рекордные 6,835 млн субъектов малого и среднего бизнеса. Это на 247 тысяч больше, чем год назад. И ни один из них не может жить без маркетинга.</div>
+
+    <div class="biz-grid">
+      <div class="biz-card">
+        <div class="biz-city">Москва</div>
+        <div class="biz-num">927 000</div>
+        <div class="biz-label">субъектов МСП</div>
+        <div class="biz-detail">Крупнейший рынок страны. Больше всего предпринимателей на душу населения.</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-city">Московская область</div>
+        <div class="biz-num">456 000</div>
+        <div class="biz-label">субъектов МСП</div>
+        <div class="biz-detail">Второй по величине рынок. Огромный потенциал в регионах области.</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-city">Санкт-Петербург</div>
+        <div class="biz-num">377 000</div>
+        <div class="biz-label">субъектов МСП</div>
+        <div class="biz-detail">Третья бизнес-столица. Активный рост цифровой рекламы на 54%.</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-city">Краснодарский край</div>
+        <div class="biz-num">306 000</div>
+        <div class="biz-label">субъектов МСП</div>
+        <div class="biz-detail">Туризм, HoReCa, услуги — каждый бизнес нуждается в продвижении.</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-city">Свердловская обл.</div>
+        <div class="biz-num">214 000</div>
+        <div class="biz-label">субъектов МСП</div>
+        <div class="biz-detail">Екатеринбург: 2 700 кафе и ресторанов, 220+ промышленных предприятий.</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-city">Самарская область</div>
+        <div class="biz-num">140 000+</div>
+        <div class="biz-label">субъектов МСП</div>
+        <div class="biz-detail">4 300 новых предприятий только за 2026 год. Рынок растёт каждый день.</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-city">Нижний Новгород</div>
+        <div class="biz-num">130 000+</div>
+        <div class="biz-label">субъектов МСП</div>
+        <div class="biz-detail">1 500 объектов общепита, 400+ промышленных предприятий.</div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-city">Казань / Татарстан</div>
+        <div class="biz-num">127 000</div>
+        <div class="biz-label">индивидуальных предпринимателей</div>
+        <div class="biz-detail">51 000 коммерческих организаций, 3 840 ресторанов и кафе.</div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 48px; padding: 36px 28px; background: var(--black); border-radius: 16px; color: var(--white);">
+      <div style="font-family: 'Unbounded', sans-serif; font-size: clamp(18px, 2.5vw, 24px); font-weight: 700; line-height: 1.3; max-width: 700px; margin: 0 auto;">
+        Вы правда считаете, что при таком объёме рынка <span style="color: var(--red);">нет денег на маркетинг?</span>
+      </div>
+      <p style="color: var(--gray-300); margin-top: 16px; font-size: 16px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6;">Ни один бизнес не может расти без маркетинга. Вопрос не в том, есть ли клиенты, — а в том, можете ли вы предоставить им тот пул услуг, за который они готовы платить.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ПРИМЕР: СВЕТЛАНА ═══════ -->
+<section class="case-section">
+  <div class="container">
+    <div class="section-label">Реальный пример</div>
+    <div class="section-title">Эксперт Алина из Саратова хочет продать 100 билетов. Бюджет — 300 000 ₽.</div>
+    <div class="section-desc">Посмотрите, как по-разному сработают закупщик старого формата и маркетолог в сфере рекламы на одном и том же бюджете.</div>
+    
+    <div class="case-grid">
+      <!-- Закупщик -->
+      <div class="case-card">
+        <div class="case-card-label">Закупщик старого формата</div>
+        <div class="case-card-title">«Ну, я пойду к нескольким блогерам...»</div>
+        <div class="case-card-text">Закупщик идёт к нескольким саратовским блогерам. За небольшой бюджет об Алине не узнают в регионе полноценно. 100 мест не будут проданы. Закупщик пожимает плечами: «А что вы ожидали? У вас маленький бюджет».</div>
+        <div class="case-steps">
+          <div class="case-step"><span style="color: var(--gray-500);">→</span> Купил рекламу у 3–5 блогеров</div>
+          <div class="case-step"><span style="color: var(--gray-500);">→</span> Билеты не проданы</div>
+          <div class="case-step"><span style="color: var(--gray-500);">→</span> Клиент разочарован</div>
+          <div class="case-step"><span style="color: var(--gray-500);">→</span> Не вернётся повторно</div>
+        </div>
+        <div class="case-price">60 000–90 000 ₽</div>
+        <p style="font-size: 12px; color: var(--gray-500); margin-top: 8px;">20–30% от бюджета — и на этом всё</p>
+      </div>
+      
+      <!-- Маркетолог -->
+      <div class="case-card dark">
+        <div class="case-card-label">Маркетолог 17-го потока</div>
+        <div class="case-card-title">Комплексный подход на тех же 300 000 ₽</div>
+        <div class="case-card-text">Маркетолог разрабатывает целую стратегию: закупка рекламы под инфоповод, PR-кампания для мероприятия, выход на региональное ТВ и СМИ, вирусный контент.</div>
+        <div class="case-steps">
+          <div class="case-step"><span class="case-step-num">1</span> <span>Закупка рекламы под инфоповод для региона</span></div>
+          <div class="case-step"><span class="case-step-num">2</span> <span>PR-стратегия для продажи билетов</span></div>
+          <div class="case-step"><span class="case-step-num">3</span> <span>Выход на региональное ТВ / СМИ</span></div>
+          <div class="case-step"><span class="case-step-num">4</span> <span>Вирусный контент для максимального охвата</span></div>
+          <div class="case-step"><span class="case-step-num">5</span> <span>100 билетов проданы. Бюджет не превышен.</span></div>
+        </div>
+        <div class="case-price">200 000+ ₽</div>
+        <p style="font-size: 12px; color: var(--gray-500); margin-top: 8px;">Оплата за стратегию + закупку + комплекс инструментов</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ВТОРОЙ ПРИМЕР: КАФЕ ═══════ -->
+<section style="background: var(--white); padding: 100px 24px;">
+  <div class="container">
+    <div class="section-label">Ещё пример</div>
+    <div class="section-title">Кафе из Москвы. Когда ему нужна просто закупка рекламы у блогеров?</div>
+    <div class="section-desc" style="margin-bottom: 32px;">Ответ: ни в каком случае. Одна закупка рекламы не сработает на увеличение потока клиентов в конкретную локацию.</div>
+    
+    <div style="background: var(--gray-100); border-radius: 16px; padding: 40px 36px; border-left: 4px solid var(--red);">
+      <p style="font-size: 16px; line-height: 1.8; color: var(--gray-700); margin-bottom: 20px;">
+        Представьте: у вас кафе на Патриарших. Блогер сделал рекламу — его аудитория по всей России. Сколько из них живут рядом с вашим кафе? Единицы. Закупка рекламы у блогеров сама по себе <strong>не приведёт локальных клиентов</strong>.
+      </p>
+      <p style="font-size: 16px; line-height: 1.8; color: var(--gray-700); margin-bottom: 20px;">
+        Кафе нужен <strong>комплексный маркетинг:</strong> правильное позиционирование, работа с геолокационной аудиторией, контент-стратегия для соцсетей, воронки возвращаемости, система лояльности, инфоповоды для локального PR, работа с отзывами и картами.
+      </p>
+      <p style="font-size: 16px; line-height: 1.8; color: var(--black); font-weight: 600;">
+        В каком случае бизнес заплатит закупщику старого формата? Ни в каком. Он заплатит маркетологу, который принесёт реальный результат.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ПОСЛЕ 1 СЕНТЯБРЯ ═══════ -->
+<section style="background: var(--black); padding: 100px 24px;">
+  <div class="container">
+    <div class="insight-block">
+      <h3>После 1 сентября рынок изменился полностью — а закупщики этого не поняли</h3>
+      <p>Закупщики старого формата не умеют работать на адаптированном рынке рекламы. Изменилось всё: от форматов рекламы до того, что действительно проникает в сознание потребителя. Во многих социальных сетях они работают по остаточному принципу — пытаются разобраться самостоятельно, а не выстраивают полноценную маркетинговую стратегию так, чтобы это реально давало результат клиенту.</p>
+      <p>Маркетолог в сфере рекламы работает иначе: он <strong>выстраивает полноценную стратегию под каждую социальную сеть</strong>, учитывая специфику аудитории, форматов и алгоритмов. Не дублирует контент из одной площадки в другую, а создаёт систему, в которой каждый канал работает на общий результат.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ЦИТАТЫ ═══════ -->
+<section class="quotes-section">
+  <div class="container">
+    <div class="section-label">Мудрость бизнеса</div>
+    <div class="section-title" style="color: var(--white); margin: 0 auto 32px;">Без маркетинга рухнет любой бизнес</div>
+    
+    <div class="quote-block">
+      <div class="quote-text">«Если бизнес не занимается маркетингом — <span>это всё равно что подмигивать девушке в темноте.</span> Вы знаете, что делаете, но больше никто.»</div>
+      <div class="quote-author">— Стюарт Хендерсон Бритт, маркетолог</div>
+    </div>
+    
+    <div class="quote-block" style="margin-top: 64px;">
+      <div class="quote-text">«Прекращать рекламу, чтобы сэкономить деньги — это как <span>останавливать часы, чтобы сэкономить время.</span>»</div>
+      <div class="quote-author">— Генри Форд, основатель Ford Motor Company</div>
+    </div>
+    
+    <div class="quote-block" style="margin-top: 64px;">
+      <div class="quote-text">«Неважно, насколько хорош ваш продукт. Если о нём <span>никто не знает</span> — его не существует.»</div>
+      <div class="quote-author">— Стив Джобс, сооснователь Apple</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ПРЕИМУЩЕСТВА НОВОГО СПЕЦИАЛИСТА ═══════ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="section-label">Ваши преимущества</div>
+    <div class="section-title">Почему маркетолог нового формата зарабатывает в 3–5 раз больше закупщика</div>
+    <div class="section-desc">Вы не просто «ходите от проекта к проекту». Вы растите клиента, работаете в долгую и зарабатываете стабильно.</div>
+    
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-card-title">Долгосрочные клиенты</div>
+        <div class="adv-card-text">Закупщик выполнил работу — пошёл искать нового клиента. Вы растите клиента месяцами и годами за счёт комплексной работы. С одного клиента — 200–300 тысяч ₽ ежемесячно.</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-card-title">Множество инструментов</div>
+        <div class="adv-card-text">Закупка рекламы, контент, UGC, PR, воронки, стратегии, аналитика, работа в 7 соцсетях, наружная реклама, ТВ — вы владеете всем арсеналом. Закупщик — только закупкой.</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-card-title">Не нужно искать множество клиентов</div>
+        <div class="adv-card-text">Вам достаточно 2–3 клиентов для стабильного дохода в 300 000+ ₽. Закупщик вынужден постоянно искать новых, потому что работа с одним — одноразовая.</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-card-title">Работа с любым типом клиентов</div>
+        <div class="adv-card-text">Блогеры, эксперты, коммерция, офлайн-бизнес, региональные компании, селлеры на маркетплейсах — вам подвластен любой сегмент рынка.</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-card-title">Знания актуальны на 2–4 года</div>
+        <div class="adv-card-text">Это не тренд на полгода. Произошло масштабное ключевое изменение рынка. Ваши знания будут актуальны минимум 2–3–4 года без необходимости переучиваться.</div>
+      </div>
+      <div class="adv-card">
+        <div class="adv-card-title">Контент = дополнительный доход</div>
+        <div class="adv-card-text">Закупщики не умеют работать с контентом. А контент может неплохо дополнительно срабатывать на увеличение продаж и окупаемости — это отдельный пул услуг и оплат.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ОКУПАЕМОСТЬ ═══════ -->
+<section style="background: var(--gray-100); padding: 100px 24px;">
+  <div class="container">
+    <div class="insight-block-light">
+      <h3>Закупщик не считает окупаемость. Маркетолог — показывает результат в цифрах.</h3>
+      <p>Закупщик вообще <strong>мало думает о покупаемости рекламы</strong>. Даже если он пытается считать окупаемость — он не владеет юнит-экономикой, и то, что он называет «окупаемостью», на самом деле ей не является.</p>
+      <p>Маркетолог в сфере рекламы — другое дело. По цифрам он может <strong>показать клиенту прогнозируемый результат</strong>, выполнить его и масштабировать в дальнейшем. Потому что клиенту в современных реалиях вообще не нужен человек, который просто реализовывает рекламный бюджет. Ему нужен человек, который <strong>влияет на результат продаж и увеличивает видимость бренда</strong> на рынке. Только так можно вырасти в 2026 году.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ДОХОДЫ ═══════ -->
+<section class="income-section">
+  <div class="container">
+    <div class="section-label">Доход</div>
+    <div class="section-title">Почему закупщик зарабатывает меньше — и с каждым годом ещё меньше</div>
+    
+    <div class="income-grid">
+      <div class="income-card">
+        <div class="income-card-num">~100–150K ₽</div>
+        <div class="income-card-title">Закупщик с нескольких клиентов</div>
+        <div class="income-card-text">Узкий спектр услуг — только закупка. Клиенты не остаются надолго. Вынужден постоянно искать новых, но спрос на «просто закупку» падает. Всё сложнее набирать даже эту сумму.</div>
+      </div>
+      <div class="income-card" style="background: rgba(255,255,255,0.25);">
+        <div class="income-card-num">200–300K ₽</div>
+        <div class="income-card-title">Маркетолог с одного клиента</div>
+        <div class="income-card-text">Стратегия + закупка + комплекс инструментов. Клиент видит цифры, результат и готов платить за рост. Ежемесячная оплата, долгосрочные отношения, стабильность.</div>
+      </div>
+      <div class="income-card">
+        <div class="income-card-num">500K+ ₽</div>
+        <div class="income-card-title">Маркетолог с 2–3 клиентов</div>
+        <div class="income-card-text">Не нужно бегать за десятками клиентов. 2–3 постоянных проекта — и доход, о котором закупщик может только мечтать. Растёте вместе с клиентом.</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px; background: rgba(0,0,0,0.2); border-radius: 16px; padding: 32px 28px; text-align: left;">
+      <p style="font-size: 16px; line-height: 1.8; opacity: 0.9; margin-bottom: 16px;">Проблема закупщика — не в лени, а в <strong style="color: var(--white);">структурной невостребованности</strong>. Клиент больше не хочет просто «реализацию бюджета». Он хочет прогнозируемый результат, цифры, стратегию, рост продаж. Закупщик этого дать не может — у него нет инструментов.</p>
+      <p style="font-size: 16px; line-height: 1.8; opacity: 0.9;">Маркетолог приходит с конкретным планом: вот юнит-экономика, вот прогноз, вот стратегия масштабирования. Клиент понимает, что он получит — и платит. <strong style="color: var(--white);">Не за объём рекламы, а за влияние на его бизнес.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ СТРАХИ ═══════ -->
+<section class="fears-section">
+  <div class="container">
+    <div class="section-label">Развеиваем страхи</div>
+    <div class="section-title">«А вдруг через полгода всё опять поменяется?»</div>
+    <div class="section-desc">Нет. Вот почему:</div>
+
+    <div class="fears-grid">
+      <div class="fear-card">
+        <div class="fear-emoji">⏳</div>
+        <div class="fear-title">«Рынок слишком быстро меняется, мне придётся учиться каждые полгода»</div>
+        <div class="fear-text">Нет. Это масштабное, ключевое изменение рынка, которое происходит раз в несколько лет. Знаний 17-го потока хватит на 2–3–4 года работы. Вы не тренд ловите — вы осваиваете фундамент нового рынка.</div>
+      </div>
+      <div class="fear-card">
+        <div class="fear-emoji">🏆</div>
+        <div class="fear-title">«Скоро все научатся, и конкуренция появится»</div>
+        <div class="fear-text">99% специалистов до сих пор не адаптировались и продолжают работать по-старому. Пока они ждут — вы уже выходите на рынок. Те, кто войдут сейчас, будут вне конкуренции долгие годы.</div>
+      </div>
+      <div class="fear-card">
+        <div class="fear-emoji">💰</div>
+        <div class="fear-title">«У клиентов нет денег на маркетинг»</div>
+        <div class="fear-text">6,8 млн бизнесов в России. Рекламный рынок — почти триллион рублей и растёт. Деньги есть. Клиент не готов платить тем, кто работает по-старому. Но готов платить тому, кто принесёт результат.</div>
+      </div>
+      <div class="fear-card">
+        <div class="fear-emoji">🎯</div>
+        <div class="fear-title">«Лучше подождать ещё годик»</div>
+        <div class="fear-text">Каждый месяц ожидания — это упущенные клиенты и доход. Рынок не ждёт. Чем раньше вы войдёте с актуальными навыками — тем больше рынка вы заберёте себе, пока другие «ждут».</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ФИНАЛЬНЫЙ БЛОК ═══════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-badge">17 поток</div>
+    <div class="section-title">Вы станете специалистом, <span style="color: var(--red);">которому нет равных</span></div>
+    <div class="cta-text">28 модулей. 7 социальных сетей. 5 направлений. Маркетинговые стратегии, аналитика, PR, контент, воронки, работа с любым типом клиентов — от блогера до федеральной компании. Комплексный маркетолог в сфере рекламы. С дипломом о профессиональной переподготовке.</div>
+    <div style="margin-top: 48px;">
+      <div style="font-family: 'Unbounded', sans-serif; font-size: 14px; color: var(--gray-500); font-weight: 600; letter-spacing: 2px; text-transform: uppercase;">Школа Александры Самородовой</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
